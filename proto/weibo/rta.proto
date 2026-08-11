@@ -1,0 +1,44 @@
+syntax = "proto2";
+
+package weibo;
+option go_package = "rta-gateway/proto/weibo;weibo";
+
+enum OS {
+  OS_UNKNOWN = 0;
+  OS_IOS = 1;
+  OS_ANDROID = 2;
+  OS_OTHER = 3;
+}
+
+message Device {
+  optional string imei = 1;
+  optional string imei_md5 = 2;
+  optional string oaid = 3;
+  optional string oaid_md5 = 4;
+  optional string idfa = 5;
+  optional string idfa_md5 = 6;
+  optional string caid = 7;
+  optional string ip = 8;
+  optional string ua = 9;
+}
+
+message AdInfo {
+  optional string deliver_id = 1;
+  optional string pv_track_url = 2;
+  optional string fid = 3;
+}
+
+message RtaRequest {
+  required string id = 1;
+  optional OS os = 2;
+  optional Device device = 3;
+  repeated AdInfo adInfo = 4;
+}
+
+message RtaResponseInfo {
+  required string id = 1;
+  required int32 code = 2;
+  required string msg = 3;
+  required int32 result_type = 4;  // 0=投放, 1=不投放
+  repeated AdInfo adInfo = 5;
+}

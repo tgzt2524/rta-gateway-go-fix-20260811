@@ -1,0 +1,350 @@
+# RTA Gateway 路由配置
+
+routes:
+  # 荣耀 → 微博（已关闭）
+  - name: "荣耀-微博"
+    channel_path: "/rta/honor"
+    channel_adapter: "honor"
+    customer_adapter: "weibo"
+    customer_url: "https://rta.biz.weibo.com/rtaApi"
+    customer_config:
+      rta_id: "200072"
+      token: "${WEIBO_TOKEN_200072}"
+      fid: "5774"
+      callback_base_url: "https://rta.qianyichuanmei.com.cn"
+    timeout_ms: 250
+    debug: false
+    enabled: false
+
+  # 荣耀 → yyocpx（已关闭）
+  - name: "荣耀-yyocpx"
+    channel_path: "/rta/honor/yyocpx"
+    channel_adapter: "honor"
+    customer_adapter: "yyocpx"
+    customer_url: "https://sh-rta.yanymobi.com/api/rta"
+    customer_config:
+      channel_id: "177"
+      rta_id: "RTA177_810"
+    timeout_ms: 250
+    debug: false
+    enabled: false
+
+  # 极乘 → yyocpx（GET）
+  - name: "极乘-yyocpx"
+    channel_path: "/rta/jicheng"
+    channel_adapter: "jicheng"
+    customer_adapter: "yyocpx"
+    customer_url: "https://sh-rta.yanymobi.com/api/rta"
+    customer_config:
+      channel_id: "177"
+      rta_id: "RTA177_810"
+      channel_rta_id: "177"
+    timeout_ms: 250
+    debug: false
+    method: "GET"
+
+  # 骏伯 → 微博（已激活）
+  - name: "骏伯-微博"
+    channel_path: "/rta/qtt/weibo"
+    channel_adapter: "qtt"
+    customer_adapter: "weibo"
+    customer_url: "https://rta.biz.weibo.com/rtaApi"
+    customer_config:
+      rta_id: "200072"
+      token: "${WEIBO_TOKEN_200072}"
+      fid: "5774"
+      callback_base_url: "https://rta.qianyichuanmei.com.cn"
+    timeout_ms: 200
+    debug: false
+
+  # 骏伯 → 微博2
+  - name: "骏伯-微博2"
+    channel_path: "/rta/qtt/weibo2"
+    channel_adapter: "qtt"
+    customer_adapter: "weibo"
+    customer_url: "https://rta.biz.weibo.com/rtaApi"
+    customer_config:
+      rta_id: "200072"
+      token: "${WEIBO_TOKEN_200072}"
+      fid: "5774"
+      callback_base_url: "https://rta.qianyichuanmei.com.cn"
+    timeout_ms: 200
+    debug: false
+
+  # 趣头条 → 微博（已激活）
+  - name: "趣头条-微博"
+    channel_path: "/rta/qtt/weibo_alt"
+    channel_adapter: "qtt"
+    customer_adapter: "weibo"
+    customer_url: "https://rta.biz.weibo.com/rtaApi"
+    customer_config:
+      rta_id: "200072"
+      token: "${WEIBO_TOKEN_200072}"
+      fid: "5774"
+      callback_base_url: "https://rta.qianyichuanmei.com.cn"
+    timeout_ms: 200
+    debug: false
+
+  # 趣头条 → 微博（哔哩哔哩）
+  - name: "趣头条-微博(哔哩哔哩)"
+    channel_path: "/rta/qtt/fm0EOQstqFB"
+    channel_adapter: "qtt"
+    customer_adapter: "weibo"
+    customer_url: "https://rta.biz.weibo.com/rtaApi"
+    customer_config:
+      pid: 6391
+      rta_id: "200072"
+      token: "${WEIBO_TOKEN_200072}"
+      fid: "6391"
+      delivery_fid: "fm0EOQstqFB"
+      callback_base_url: "https://rta.qianyichuanmei.com.cn"
+      # 联调专用：以下 IMEI/OAID MD5 强制竞价
+      test_imei_map:
+        "0f46a5447c5e07fb06fd53f236622e09": "bid"
+        "3da61efe1372e245bf477ab682496323": "nobid"
+        "cf08de071c143c737a6c5ce26ca37435": "bid"
+      test_oaid_map:
+        "b39c18c428cb38d5f260853678922e03": "bid"
+        "0646a5447c5e074b06fd53f236622e09": "bid"
+    timeout_ms: 200
+    debug: false
+
+  # 趣头条 → 微博（爱奇艺安卓）
+  - name: "趣头条-微博(爱奇艺安卓)"
+    channel_path: "/rta/qtt/ytq9zQHy1Sfk"
+    channel_adapter: "qtt"
+    customer_adapter: "weibo"
+    customer_url: "https://rta.biz.weibo.com/rtaApi"
+    customer_config:
+      pid: 3506
+      rta_id: "200034"
+      token: "${WEIBO_TOKEN_200034}"
+      secret: "${WEIBO_SECRET_200034}"
+      fid: "3506"
+      delivery_fid: "ytq9zQHy1Sfk"
+      callback_base_url: "https://rta.qianyichuanmei.com.cn"
+      test_imei_map:
+        "0f46a5447c5e07fb06fd53f236622e09": "bid"
+        "3da61efe1372e245bf477ab682496323": "nobid"
+        "cf08de071c143c737a6c5ce26ca37435": "bid"
+      test_oaid_map:
+        "b39c18c428cb38d5f260853678922e03": "bid"
+        "0646a5447c5e074b06fd53f236622e09": "bid"
+    timeout_ms: 200
+    debug: false
+
+  # 延迟测试
+  - name: "延迟测试"
+    channel_path: "/rta/qtt/delay"
+    channel_adapter: "qtt"
+    customer_adapter: "qtt_delay"
+    customer_url: "http://127.0.0.1:9999"
+    timeout_ms: 120
+    debug: false
+
+      # qy → 炫逸（红果短剧，pid=12385）
+  - name: "qy-炫逸(红果短剧)"
+    channel_path: "/rta/qy/xy/p12385"
+    channel_adapter: "qy"
+    customer_adapter: "xy"
+    customer_url: "http://adrta.vigorousxy.com/rta"
+    customer_config:
+      pid: 12385
+      test_imei_map:
+        "0f46a5447c5e07fb06fd53f236622e09": "bid"
+        "3da61efe1372e245bf477ab682496323": "nobid"
+    timeout_ms: 500
+    debug: false
+    method: "GET"
+
+  # qy → 炫逸（红果短剧，pid=12385）
+  - name: "qy-炫逸(红果短剧)"
+    channel_path: "/rta/qy/xy/p12385"
+    channel_adapter: "qy"
+    customer_adapter: "xy"
+    customer_url: "http://adrta.vigorousxy.com/rta"
+    customer_config:
+      pid: 12385
+      test_imei_map:
+        "0f46a5447c5e07fb06fd53f236622e09": "bid"
+        "3da61efe1372e245bf477ab682496323": "nobid"
+    timeout_ms: 500
+    debug: false
+    method: "GET"
+
+# 趣头条 → 炫逸（红果短剧，pid=12385）
+  - name: "趣头条-炫逸(红果短剧)"
+    channel_path: "/rta/qtt/xy/p12385"
+    channel_adapter: "qtt"
+    customer_adapter: "xy"
+    customer_url: "http://adrta.vigorousxy.com/rta"
+    customer_config:
+      pid: 12385
+      test_imei_map:
+        "0f46a5447c5e07fb06fd53f236622e09": "bid"
+        "3da61efe1372e245bf477ab682496323": "nobid"
+        "cf08de071c143c737a6c5ce26ca37435": "bid"
+    timeout_ms: 500
+    debug: false
+    method: "GET"
+
+# 趣头条 → 炫逸（红果漫剧，pid=12057）
+  - name: "趣头条-炫逸(红果)"
+    channel_path: "/rta/qtt/xy/hongguo"
+    channel_adapter: "qtt"
+    customer_adapter: "xy"
+    customer_url: "http://adrta.vigorousxy.com/rta"
+    customer_config:
+      pid: 12057
+      # 趣头条联调 IMEI MD5（仅联调期有效，生产流量不受影响）
+      test_imei_map:
+        "0f46a5447c5e07fb06fd53f236622e09": "bid"      # 参竞
+        "3da61efe1372e245bf477ab682496323": "nobid"    # 拒绝参竞
+        "cf08de071c143c737a6c5ce26ca37435": "bid"      # 部分参竞 → 按参竞处理
+    timeout_ms: 500
+    debug: false
+    method: "GET"
+
+  # 趣头条 → 炫逸（番茄免费小说，pid=12056）
+  - name: "趣头条-炫逸(番茄)"
+    channel_path: "/rta/qtt/xy/fanqie"
+    channel_adapter: "qtt"
+    customer_adapter: "xy"
+    customer_url: "http://adrta.vigorousxy.com/rta"
+    customer_config:
+      pid: 12056
+      test_imei_map:
+        "0f46a5447c5e07fb06fd53f236622e09": "bid"
+        "3da61efe1372e245bf477ab682496323": "nobid"
+        "cf08de071c143c737a6c5ce26ca37435": "bid"
+    timeout_ms: 500
+    debug: false
+    method: "GET"
+
+  # 荣耀 → 炫逸（红果漫剧）
+  - name: "荣耀-炫逸(红果)"
+    channel_path: "/rta/honor/xy/hongguo"
+    channel_adapter: "honor"
+    customer_adapter: "xy"
+    customer_url: "http://adrta.vigorousxy.com/rta"
+    customer_config:
+      pid: 12057
+    timeout_ms: 500
+    debug: false
+    method: "GET"
+
+  # 极乘 → 炫逸（红果漫剧）
+  - name: "极乘-炫逸(红果)"
+    channel_path: "/rta/jicheng/xy/hongguo"
+    channel_adapter: "jicheng"
+    customer_adapter: "xy"
+    customer_url: "http://adrta.vigorousxy.com/rta"
+    customer_config:
+      pid: 12057
+    timeout_ms: 500
+    debug: false
+    method: "GET"
+
+  # 极乘 → 微博（红果短剧）
+  - name: "极乘-微博(红果短剧)"
+    channel_path: "/rta/jicheng/a7e3f1b9c2d4"
+    channel_adapter: "jicheng"
+    customer_adapter: "weibo"
+    customer_url: "https://rta.biz.weibo.com/rtaApi"
+    customer_config:
+      pid: 5774
+      rta_id: "200072"
+      token: "${WEIBO_TOKEN_200072}"
+      fid: "5774"
+      callback_base_url: "https://rta.qianyichuanmei.com.cn"
+      test_imei_map:
+        "0f46a5447c5e07fb06fd53f236622e09": "bid"
+        "3da61efe1372e245bf477ab682496323": "nobid"
+        "cf08de071c143c737a6c5ce26ca37435": "bid"
+    timeout_ms: 200
+    debug: false
+    method: "GET"
+
+  # 易拓 → 微博（红果短剧）
+  - name: "易拓-微博(红果短剧)"
+    channel_path: "/rta/yituo/c8d4e2f1a3b7"
+    channel_adapter: "yituo"
+    customer_adapter: "weibo"
+    customer_url: "https://rta.biz.weibo.com/rtaApi"
+    customer_config:
+      pid: 5774
+      rta_id: "200072"
+      token: "${WEIBO_TOKEN_200072}"
+      fid: "5774"
+      callback_base_url: "https://rta.qianyichuanmei.com.cn"
+      test_imei_map:
+        "0f46a5447c5e07fb06fd53f236622e09": "bid"
+        "3da61efe1372e245bf477ab682496323": "nobid"
+    timeout_ms: 200
+    debug: false
+    method: "GET"
+
+  # 易拓 → 微博（哔哩哔哩）
+  - name: "易拓-微博(哔哩哔哩)"
+    channel_path: "/rta/yituo/f9a2c4e6b8d1"
+    channel_adapter: "yituo"
+    customer_adapter: "weibo"
+    customer_url: "https://rta.biz.weibo.com/rtaApi"
+    customer_config:
+      pid: 6391
+      rta_id: "200072"
+      token: "${WEIBO_TOKEN_200072}"
+      fid: "6391"
+      test_imei_map:
+        "0f46a5447c5e07fb06fd53f236622e09": "bid"
+        "3da61efe1372e245bf477ab682496323": "nobid"
+      test_oaid_map:
+        "b39c18c428cb38d5f260853678922e03": "bid"
+        "0646a5447c5e074b06fd53f236622e09": "bid"
+    timeout_ms: 200
+    debug: false
+    method: "GET"
+
+global:
+  max_connections: 2000
+  max_connections_per_host: 500
+  keepalive_timeout: 30
+  fallback_status_code: 204
+
+redis:
+  addr: "127.0.0.1:6379"
+  password: "${REDIS_PASSWORD}"
+  db: 0
+
+mysql:
+  dsn: "${MYSQL_DSN}"
+  enabled: true
+
+# AI 智能助手
+ai:
+  enabled: true
+  llm:
+    # 对话模型 — DeepSeek (OpenAI 兼容 API)
+    # API Key 从环境变量 DEEPSEEK_API_KEY 读取
+    model: "deepseek-chat"
+    base_url: "https://api.deepseek.com/v1"
+    max_tokens: 2000
+    temperature: 0.7
+  embedding:
+    # 向量模型 — 通义千问
+    model: "text-embedding-v2"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  rag:
+    docs_path: "/opt/rta-gateway/docs"
+    chunk_size: 500
+    top_k: 5
+  alert:
+    check_interval: 60
+    thresholds:
+      rta_timeout_rate: 5.0
+      redis_memory: 80
+      disk_usage: 85
+      goroutines: 2000
+  chat:
+    max_history: 10
+    session_ttl: 3600

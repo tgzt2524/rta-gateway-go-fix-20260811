@@ -1,0 +1,18 @@
+# Local secrets and environment files
+.env
+.env.*
+configs/*.local.yaml
+configs/*.local.yml
+docs/*.local.sql
+
+# Built artifacts
+*.exe
+rta-gateway-linux
+rta-gateway-linux-amd64
+bin/
+web/node_modules/
+web/dist/
+
+# Local logs and temporary files
+*.log
+*.tmp
