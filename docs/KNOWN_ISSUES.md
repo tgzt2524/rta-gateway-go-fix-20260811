@@ -48,6 +48,8 @@
 
 **验收**：至少 10 万个 fuzz case 和所有合法协议样例无 panic；坏包返回媒体允许的 no-bid/4xx，进程和后续请求继续正常。
 
+**修复记录（2026-08-11）**：已为 QTT 的 varint、length-delimited、unknown-field skip 和嵌套消息解析增加边界错误返回，并增加请求级 recovery、表驱动恶意输入测试和 fuzz target；`go test ./...` 通过。持续 10 万 case fuzz 由 CI/发布前压测执行。
+
 ### KNOWN-02：微博空响应或缺字段可能被错误判为竞价
 
 **证据**：`internal/adapter/customer/weibo_proto.go` 解码空/缺失字段后可返回零值结构；`internal/adapter/customer/weibo.go` 用 `resultType == 0` 判断竞价，而协议中 0 恰好表示竞价；业务 `code` 和必填字段存在性没有形成竞价前置条件。`internal/handler/handler.go` 后续又把统一结果码规范为成功。
@@ -59,6 +61,8 @@
 **建议修复**：解析结果携带字段存在位；只有 HTTP 2xx + Protobuf 解码成功 + id/code/msg/result_type 必填校验 + `code` 成功 + 明确 `result_type=0` 才竞价。其他全部 no-bid 并分类计数。
 
 **验收**：表驱动测试覆盖空 body、只有 id、code 失败、未知 result_type、坏 protobuf、明确 bid/no-bid；除明确 bid 外均不竞价。
+
+**修复记录（2026-08-11）**：已增加必填字段 presence 校验，要求 `code == 0 && result_type == 0` 才竞价，并将非 2xx 响应统一降级为 no-bid；微博响应测试覆盖空 body、缺字段、业务失败、未知 result_type 和坏 Protobuf，`go test ./...` 通过。
 
 ### KNOWN-03：配置和适配器注册表严重不一致
 
@@ -77,6 +81,8 @@
 
 **验收**：配置 lint 对当前脏配置给出全部错误；修复后每条启用计划都能实例化两侧适配器，热加载失败时继续使用上一版有效快照。
 
+**修复记录（2026-08-11）**：已注册并校验源码实际支持的 adapter，DB loader 改用 `channels.adapter_name`；启动、DB 加载和热加载均拒绝启用的未知 adapter，失败时保留上一版配置；YAML/SQL 中未实现的历史路由已禁用，registry 测试通过。
+
 ### KNOWN-04：默认认证和明文密钥暴露
 
 **证据**：认证代码/初始化资料存在默认管理员口令和固定 JWT secret 回退；`configs/routes.yaml`、`docs/schema.sql`、旧 `DEPLOY.md`/运维文档及若干脚本包含或曾包含广告主 token、secret、MySQL DSN、测试设备标识和生产信息。
@@ -88,6 +94,8 @@
 **建议修复**：立即轮换所有出现过的凭据；启动时强制外部注入随机管理员密码和 `JWT_SECRET`；敏感配置迁移到 Secret Manager/环境文件；清理历史产物并限制副本访问；为后台开启最小权限、登录限流和审计。
 
 **验收**：仓库 secret scan 无真实值；缺少必需 secret 时启动失败；默认账号不可登录；旧 token 全部失效；JWT 轮换和撤销流程有记录。
+
+**修复记录（2026-08-11）**：已移除 JWT 内置 secret 和管理员固定初始口令，强制 `JWT_SECRET` 至少 32 字符；`ADMIN_PASSWORD` 未显式提供时不创建初始账号；路由/数据库/部署配置改为环境变量占位符，已知凭据扫描无命中，认证配置测试和 `go test ./...` 通过。历史已暴露凭据仍需在外部系统完成轮换和撤销。
 
 ## P1：可靠性与数据正确性
 
@@ -195,4 +203,3 @@ flowchart LR
 ```
 
 每个批次都应先补失败测试，再修复，再运行 Go race/vet、前端构建和隔离环境 E2E。不要把多个协议行为修改与基础设施重构一次性推到生产。
-

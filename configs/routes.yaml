@@ -31,6 +31,7 @@ routes:
 
   # 极乘 → yyocpx（GET）
   - name: "极乘-yyocpx"
+    enabled: false
     channel_path: "/rta/jicheng"
     channel_adapter: "jicheng"
     customer_adapter: "yyocpx"
@@ -135,6 +136,7 @@ routes:
 
   # 延迟测试
   - name: "延迟测试"
+    enabled: false
     channel_path: "/rta/qtt/delay"
     channel_adapter: "qtt"
     customer_adapter: "qtt_delay"
@@ -144,6 +146,7 @@ routes:
 
       # qy → 炫逸（红果短剧，pid=12385）
   - name: "qy-炫逸(红果短剧)"
+    enabled: false
     channel_path: "/rta/qy/xy/p12385"
     channel_adapter: "qy"
     customer_adapter: "xy"
@@ -159,6 +162,7 @@ routes:
 
   # qy → 炫逸（红果短剧，pid=12385）
   - name: "qy-炫逸(红果短剧)"
+    enabled: false
     channel_path: "/rta/qy/xy/p12385"
     channel_adapter: "qy"
     customer_adapter: "xy"
@@ -174,6 +178,7 @@ routes:
 
 # 趣头条 → 炫逸（红果短剧，pid=12385）
   - name: "趣头条-炫逸(红果短剧)"
+    enabled: false
     channel_path: "/rta/qtt/xy/p12385"
     channel_adapter: "qtt"
     customer_adapter: "xy"
@@ -190,6 +195,7 @@ routes:
 
 # 趣头条 → 炫逸（红果漫剧，pid=12057）
   - name: "趣头条-炫逸(红果)"
+    enabled: false
     channel_path: "/rta/qtt/xy/hongguo"
     channel_adapter: "qtt"
     customer_adapter: "xy"
@@ -207,6 +213,7 @@ routes:
 
   # 趣头条 → 炫逸（番茄免费小说，pid=12056）
   - name: "趣头条-炫逸(番茄)"
+    enabled: false
     channel_path: "/rta/qtt/xy/fanqie"
     channel_adapter: "qtt"
     customer_adapter: "xy"
@@ -223,6 +230,7 @@ routes:
 
   # 荣耀 → 炫逸（红果漫剧）
   - name: "荣耀-炫逸(红果)"
+    enabled: false
     channel_path: "/rta/honor/xy/hongguo"
     channel_adapter: "honor"
     customer_adapter: "xy"
@@ -235,6 +243,7 @@ routes:
 
   # 极乘 → 炫逸（红果漫剧）
   - name: "极乘-炫逸(红果)"
+    enabled: false
     channel_path: "/rta/jicheng/xy/hongguo"
     channel_adapter: "jicheng"
     customer_adapter: "xy"
@@ -247,6 +256,7 @@ routes:
 
   # 极乘 → 微博（红果短剧）
   - name: "极乘-微博(红果短剧)"
+    enabled: false
     channel_path: "/rta/jicheng/a7e3f1b9c2d4"
     channel_adapter: "jicheng"
     customer_adapter: "weibo"
@@ -267,6 +277,7 @@ routes:
 
   # 易拓 → 微博（红果短剧）
   - name: "易拓-微博(红果短剧)"
+    enabled: false
     channel_path: "/rta/yituo/c8d4e2f1a3b7"
     channel_adapter: "yituo"
     customer_adapter: "weibo"
@@ -286,6 +297,7 @@ routes:
 
   # 易拓 → 微博（哔哩哔哩）
   - name: "易拓-微博(哔哩哔哩)"
+    enabled: false
     channel_path: "/rta/yituo/f9a2c4e6b8d1"
     channel_adapter: "yituo"
     customer_adapter: "weibo"

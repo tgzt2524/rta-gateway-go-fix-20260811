@@ -161,15 +161,15 @@ INSERT INTO channels (name, display_name, protocol, method, click_param_map, cal
 ('jicheng', '极乘', 'json', 'GET',
  '{"oaid":"OAID","hash_oaid":"OAIDMD5","imei":"IMEI","hash_imei":"IMEIMD5","ip":"IP","ua":"UA","model":"Model"}',
  '[]',
- 'jicheng', TRUE),
+ 'jicheng', FALSE),
 ('yituo', '易拓', 'get_params', 'GET',
  '{"OAD":"OAID","HASH_OAD":"OAIDMD5","IMEI":"IMEI","HASH_IMEI":"IMEIMD5","IDFA":"IDFA","HASH_IDFA":"IDFAMD5","CAID":"CAID","IP":"IP","UA":"UA","OS_VERSION":"OSVer","MODEL":"Model"}',
  '[]',
- 'yituo', TRUE),
+ 'yituo', FALSE),
 ('qy', 'qy', 'get_params', 'GET',
  '{"oaid":"OAID","hash_oaid":"OAIDMD5","ip":"IP","ua":"UA","model":"Model"}',
  '[]',
- 'qy', TRUE);
+ 'qy', FALSE);
 
 -- 广告主
 INSERT INTO customers (name, adapter, url) VALUES
@@ -182,9 +182,9 @@ INSERT INTO products (customer_id, name, config, enabled) VALUES
 (1, '爱奇艺安卓', '{"fid":"3506","rta_id":"200034","token":"${WEIBO_TOKEN_200034}","secret":"${WEIBO_SECRET_200034}","delivery_fid":"ytq9zQHy1Sfk","callback_base_url":"https://r.qianyichuanmei.com.cn"}', TRUE),
 (1, '哔哩哔哩', '{"fid":"6391","rta_id":"200072","token":"${WEIBO_TOKEN_200072}","delivery_fid":"fm0EOQstqFB","callback_base_url":"https://r.qianyichuanmei.com.cn"}', TRUE),
 (1, '红果短剧', '{"fid":"5774","rta_id":"200072","token":"${WEIBO_TOKEN_200072}","callback_base_url":"https://r.qianyichuanmei.com.cn"}', TRUE),
-(2, '红果漫剧', '{"pid":12057}', TRUE),
-(2, '红果短剧', '{"pid":12385}', TRUE),
-(2, '番茄免费小说', '{"pid":12056}', TRUE);
+(2, '红果漫剧', '{"pid":12057}', FALSE),
+(2, '红果短剧', '{"pid":12385}', FALSE),
+(2, '番茄免费小说', '{"pid":12056}', FALSE);
 
 -- 投放计划
 INSERT INTO delivery_plans (product_id, channel_id, name, delivery_fid, rta_path, method, timeout_ms, test_config, enabled) VALUES
